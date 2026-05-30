@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suprise buat Azaa!</title>
+    <style>
+        /* --- RESET & BASE STYLE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0f172a;
+            transition: background 2s ease;
+        }
+
+        /* --- SCREEN 1: WELCOME SCREEN --- */
+        .welcome-screen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: opacity 1s ease, visibility 1s;
+        }
+
+        .welcome-text {
+            color: #f1f5f9;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            animation: floatText 3s ease-in-out infinite;
+        }
+
+        /* BARU: Tombol Lucu Efek Jeli & Berdenyut */
+        .btn-click {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(45deg, #ff007f, #ff7b00);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.6);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: pulseGlow 2s infinite, jelloLucu 4s infinite 1s;
+        }
+
+        .btn-click:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 123, 0, 0.9);
+            animation-play-state: paused; /* Berhenti goyang saat di-hover */
+        }
+
+        /* --- SCREEN 2: MAIN ANIMATION (MORNING) --- */
+        .main-screen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 2s ease, visibility 2s;
+        }
+
+        /* Langit Pagi Berubah Warna */
+        .bg-morning {
+            background: linear-gradient(to top, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);
+        }
+
+        /* Matahari Terbit */
+        .sun {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #fff700 30%, #ff7b00 100%);
+            border-radius: 50%;
+            bottom: -150px;
+            left: 15%;
+            box-shadow: 0 0 60px #ff7b00, 0 0 100px #fff700;
+            transition: transform 3s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .sun-rise {
+            transform: translateY(-500px);
+        }
+
+        /* Konten Teks Utama */
+        .content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            z-index: 5;
+        }
+
+        .greeting {
+            font-size: 2.5rem;
+            color: #334155;
+            font-weight: 800;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s ease 1s;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.6);
+        }
+
+        .message {
+            font-size: 1.8rem;
+            color: #475569;
+            margin-top: 15px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s ease 1.8s;
+        }
+
+        /* BARU: Gaya untuk Karakter Kucing Lucu */
+        .cute-cat {
+            font-size: 4.5rem;
+            margin-top: 20px;
+            display: inline-block;
+            opacity: 0;
+            transform: scale(0.3);
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 2.5s; /* Efek membal mendarat */
+        }
+
+        .show-text {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Memicu animasi jalan untuk si kucing */
+        .show-cat {
+            opacity: 1;
+            transform: scale(1);
+            animation: catWobble 1.2s ease-in-out infinite alternate 3.5s; /* Goyang lucu setelah mendarat */
+        }
+
+        /* --- ELEMEN DEKORASI MERIAH --- */
+        /* Awan */
+        .cloud {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 100px;
+            opacity: 0.85;
+            animation: floatClouds 25s linear infinite;
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+        }
+        .cloud.c1 { width: 150px; height: 50px; top: 15%; left: -200px; }
+        .cloud.c1::before { width: 70px; height: 70px; top: -30px; left: 20px; }
+        .cloud.c1::after { width: 90px; height: 90px; top: -45px; right: 20px; }
+
+        .cloud.c2 { width: 200px; height: 60px; top: 25%; left: -300px; animation-delay: 8s; }
+        .cloud.c2::before { width: 80px; height: 80px; top: -35px; left: 25px; }
+        .cloud.c2::after { width: 110px; height: 110px; top: -55px; right: 25px; }
+
+        /* Burung Terbang */
+        .bird {
+            position: absolute;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23475569"><path d="M12 2C11.5 5 8 8.5 2 9c6 .5 9.5 4 10 7 .5-3 4-6.5 10-7-6-.5-9.5-4-10-7z"/></svg>');
+            width: 30px;
+            height: 30px;
+            top: 20%;
+            left: -50px;
+            animation: flyBirds 12s linear infinite;
+        }
+        .b2 { animation-delay: 3s; top: 13%; }
+
+        /* Kelopak Bunga Berjatuhan (Meriah) */
+        .petal {
+            position: absolute;
+            background-color: #ffb7b2;
+            border-radius: 150px 0px 150px 0px;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+
+        /* BARU: Efek Partikel Hati Pop-up */
+        .heart-pop {
+            position: absolute;
+            font-size: 24px;
+            pointer-events: none;
+            animation: popUp 1.2s ease-out forwards;
+            z-index: 99;
+        }
+
+        /* --- KEYFRAMES ANIMASI --- */
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* BARU: Efek Denyut Glow Tombol */
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 127, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 0, 127, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 127, 0); }
+        }
+
+        /* BARU: Efek Membal Jeli Tombol */
+        @keyframes jelloLucu {
+            0%, 11.1%, 100% { transform: translate3d(0, 0, 0); }
+            22.2% { transform: skewX(-12.5deg) skewY(-12.5deg); }
+            33.3% { transform: skewX(6.25deg) skewY(6.25deg); }
+            44.4% { transform: skewX(-3.125deg) skewY(-3.125deg); }
+            55.5% { transform: skewX(1.5625deg) skewY(1.5625deg); }
+            66.6% { transform: skewX(-0.78125deg) skewY(-0.78125deg); }
+            77.7% { transform: skewX(0.390625deg) skewY(0.390625deg); }
+            88.8% { transform: skewX(-0.1953125deg) skewY(-0.1953125deg); }
+        }
+
+        /* BARU: Goyang Lucu si Kucing */
+        @keyframes catWobble {
+            0% { transform: rotate(-8deg) scale(1); }
+            100% { transform: rotate(8deg) scale(1.05); }
+        }
+
+        /* BARU: Animasi Hati Terbang Melompat */
+        @keyframes popUp {
+            0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(1.5); opacity: 0; }
+        }
+
+        @keyframes floatClouds {
+            0% { left: -250px; }
+            100% { left: 105%; }
+        }
+
+        @keyframes flyBirds {
+            0% { left: -50px; transform: scaleY(0.8) translateY(0); }
+            50% { transform: scaleY(1.2) translateY(-20px); }
+            100% { left: 105%; transform: scaleY(0.8) translateY(0); }
+        }
+
+        @keyframes fall {
+            0% { top: -50px; transform: translateX(0) rotate(0deg); }
+            100% { top: 105%; transform: translateX(150px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-text">Hii, ada sesuatu nihh Azaa...</div>
+        <button class="btn-click" onclick="startAnimation(event)">Klik di sini</button>
+    </div>
+
+    <div class="main-screen" id="mainScreen">
+        <div class="sun" id="sunElement"></div>
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="bird b1"></div>
+        <div class="bird b2"></div>
+
+        <div id="petalContainer"></div>
+
+        <div class="content">
+            <h1 class="greeting" id="greetText">Morning Azaa! ☀️💐</h1>
+            <p class="message" id="msgText">Jangan lupa sarapan yaa!</p>
+            <div class="cute-cat" id="cuteCat">😸🐾</div>
+        </div>
+    </div>
+
+    <script>
+        function startAnimation(event) {
+            const welcome = document.getElementById('welcomeScreen');
+            const main = document.getElementById('mainScreen');
+            const body = document.body;
+            const sun = document.getElementById('sunElement');
+            const greet = document.getElementById('greetText');
+            const msg = document.getElementById('msgText');
+            const cat = document.getElementById('cuteCat');
+
+            // BARU: Picu efek ledakan hati tepat di posisi tombol diklik
+            popHearts(event.clientX, event.clientY);
+
+            // 1. Sembunyikan halaman pembuka
+            welcome.style.opacity = '0';
+            welcome.style.visibility = 'hidden';
+
+            // 2. Aktifkan layar utama dan ubah background menjadi suasana pagi
+            main.style.opacity = '1';
+            main.style.visibility = 'visible';
+            body.classList.add('bg-morning');
+
+            // 3. Jalankan animasi matahari terbit
+            setTimeout(() => {
+                sun.classList.add('sun-rise');
+            }, 200);
+
+            // 4. Munculkan teks ucapan secara berurutan
+            setTimeout(() => {
+                greet.classList.add('show-text');
+            }, 1000);
+
+            setTimeout(() => {
+                msg.classList.add('show-text');
+            }, 1800);
+
+            // BARU: Munculkan si kucing lucu
+            setTimeout(() => {
+                cat.classList.add('show-cat');
+            }, 2000);
+
+            // 5. Buat efek hujan kelopak bunga yang meriah
+            createPetals();
+        }
+
+        // Fungsi untuk membuat efek meriah kelopak bunga berjatuhan secara acak
+        function createPetals() {
+            const container = document.getElementById('petalContainer');
+            const colors = ['#ffb7b2', '#ffdac1', '#e2f0cb', '#b5ead7', '#ff9aa2'];
+            
+            for (let i = 0; i < 50; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                
+                // Atur posisi dan animasi acak agar alami dan meriah
+                const size = Math.random() * 15 + 10;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                petal.style.left = `${Math.random() * 100}%`;
+                petal.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                const duration = Math.random() * 3 + 4; // antara 4s sampai 7s
+                const delay = Math.random() * 5;
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.animationDelay = `${delay}s`;
+
+                container.appendChild(petal);
+            }
+        }
+
+        // BARU: Fungsi efek cipratan cinta/hati waktu tombol diklik
+        function popHearts(x, y) {
+            const heartEmojis = ['💖', '💗', '💝', '✨', '🌸'];
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-pop');
+                heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                
+                heart.style.left = `${x}px`;
+                heart.style.top = `${y}px`;
+
+                // Tentukan arah ledakan acak menggunakan CSS Variable
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 150 + 50;
+                const moveX = Math.cos(angle) * distance;
+                const moveY = Math.sin(angle) * distance;
+
+                heart.style.setProperty('--x', `${moveX}px`);
+                heart.style.setProperty('--y', `${moveY}px`);
+
+                document.body.appendChild(heart);
+
+                // Hapus hati dari DOM setelah selesai animasi
+                setTimeout(() => {
+                    heart.remove();
+                }, 1200);
+            }
+        }
+    </script>
+</body>
+</html>
